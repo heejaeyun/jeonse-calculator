@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>윤동산 | 전세 vs 매매 계산기</title><style>*{box-sizing:border-box}body{margin:0;font:1rem/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#f3f6fb;color:#18263e;letter-spacing:-.032em;word-break:keep-all;overflow-wrap:anywhere;--blue:#1658d5;--line:#dee5ee;--muted:#51637c}button,input,select{font:inherit;letter-spacing:inherit;color:inherit;min-width:0}button,summary,select,input[type=range]{cursor:pointer}button{background:none;border:0;padding:6px 9px;border-radius:9px;font-size:.9rem;font-weight:650}button:hover,summary:hover{color:var(--blue);background:#edf4ff}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #83b2ff;outline-offset:2px}[hidden],#err:empty,#notice:empty,#contact:empty{display:none!important}a{color:#124ebf}.wrap{max-width:1130px;width:93%;margin:auto}header{background:white;border-bottom:1px solid var(--line)}header .wrap{height:70px}.row,.tools,.brand,summary,.go,.input,.combo,.question .row,.tools button,.pair,.priceRow{display:flex;align-items:center;gap:9px}.row,.question .row{justify-content:space-between}.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.06em}.brand span{color:var(--muted);font-weight:500;font-size:.9rem;margin-left:5px;border-left:1px solid var(--line);padding-left:14px}.tools{gap:6px}.tools button{border:1px solid var(--line);padding:8px 12px;color:#314764}.tools svg,summary svg,.go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.intro{padding:34px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,3.1vw,2.08rem);letter-spacing:-.055em;line-height:1.28}h2{font-size:1.25rem;line-height:1.36;letter-spacing:-.046em}h3,.question legend{font-size:1rem;font-weight:700;padding:0}.intro p,.help,#caseNote{color:var(--muted);margin-top:6px}.help,#math{font-size:.9rem;line-height:1.6;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(360px,.81fr) minmax(0,1.19fr);gap:22px;align-items:start}.stack{display:grid;gap:18px;min-width:0;outline:none}.stack>*{min-width:0}.card,.hero,#funds,#contact{background:white;border:1px solid var(--line);border-radius:21px;padding:25px 27px;box-shadow:0 4px 15px #20385f06}.example{color:var(--blue);font-size:.875rem;background:#edf4ff}.question{margin:21px 0 0;min-width:0;border:0;padding:0}.combo{gap:10px;margin-top:7px}.input,select{background:#fbfcff;border:1px solid #cdd8e6;border-radius:11px;padding:0 12px;min-height:47px;width:100%;min-width:0;font-size:1rem}.input span{font-size:.90625rem;color:#51637b;white-space:nowrap}.combo .input:first-child{flex:4}.combo .input:nth-child(2){flex:5}.input input{padding:9px 0;text-align:right;outline:none;background:transparent;border:0;width:100%;font-weight:650;font-variant-numeric:tabular-nums}.combo input{font-size:1.125rem}.input:focus-within{border-color:#1a63db;box-shadow:0 0 0 3px #cfe2ff8c}.bad,.input:has([aria-invalid=true]){border-color:#cc422b}.period{margin-top:21px}#years,#quick{display:flex;gap:6px;margin-top:8px}#years button,#quick button{flex:1;white-space:nowrap;padding:9px 0;border:1px solid var(--line);border-radius:10px;font-size:.94rem;color:#435471}#years button[aria-pressed=true],#quick button.active{color:var(--blue);background:#edf4ff;border-color:var(--blue);box-shadow:inset 0 0 0 .5px var(--blue)}
+.rateSummary{font-size:.875rem;color:var(--muted);margin:20px 0 5px;line-height:1.7}.rateSummary b{color:#2b4567}summary{list-style:none;min-height:36px;cursor:pointer;font-weight:700}summary::-webkit-details-marker{display:none}summary:after{content:'';width:8px;height:8px;transform:rotate(45deg);border:solid #677d99;border-width:0 2px 2px 0;margin-left:auto;margin-right:4px;flex-shrink:0}details[open]>summary:after{transform:rotate(225deg)}#settings>summary{color:var(--blue);font-size:.94rem}#settings[open]{padding-bottom:12px}.go{border-radius:12px;background:var(--blue);color:white;justify-content:center;width:100%;margin-top:15px;min-height:53px;font-size:1.055rem;box-shadow:0 5px 11px #1a59dc22}.go:hover{color:white;background:#1047ba}.go svg{width:21px;height:21px}#loans{margin-top:21px;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:.91rem}#loans .row{padding:3px 0}#loans strong{color:#263956}.pair{align-items:flex-end;flex-wrap:wrap}.pair>*{flex:1 1 125px}.field{display:block;font-size:.91rem;font-weight:600;margin-top:15px;min-width:0}.field .input,.field select{margin-top:5px;font-weight:400}.field .input span{font-size:.875rem}select{appearance:none;padding-right:30px;background:#fbfcff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23536580' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center}.check{display:block;font-size:.92rem;margin-top:18px}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:var(--blue)}#other{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#demo{margin-top:15px}
+.hero{background:linear-gradient(114deg,#102f6d,#154aa8);position:relative;overflow:hidden;color:white;padding:27px 30px;border:0}.heroText{position:relative;width:68%}.art{position:absolute;width:40%;right:1.8%;top:8%;pointer-events:none}.hero h2{font-size:1rem;font-weight:550;color:#e3efff}.hero #be{font-size:clamp(2.4rem,4vw,3.28rem);font-weight:800;letter-spacing:-.045em;line-height:1.3;color:#80f5de;margin:5px 0}.hero #msg{font-size:1rem;color:white;line-height:1.58}#metrics{display:grid;grid-template-columns:1.35fr 1fr .88fr;margin-top:20px;border-top:1px solid #ffffff3b;padding-top:16px;gap:12px;position:relative}#metrics span{font-size:.865rem;color:#cfdefa;display:block}#metrics b{font-size:1.06rem;display:block;margin-top:2px}#matrix{margin-top:18px}.case{display:grid;grid-template-columns:.85fr 1.4fr 1.08fr;align-items:center;text-align:right;gap:6px;border-bottom:1px solid #edf0f6;padding:12px 8px;font-size:1rem;font-variant-numeric:tabular-nums}.case>*:first-child{text-align:left}.case.head{font-size:.875rem;background:#f3f6fb;color:var(--muted);font-weight:600;border-radius:8px;padding-block:9px}.case:last-child{border:0}.case strong{font-size:1rem}.case i{font-style:normal;font-size:.875rem;font-weight:700;margin-right:8px;border-radius:6px;padding:3px 7px}.teal{color:#007568}.blue{color:#1253ca}.teal i{background:#e2f8f1}.blue i{background:#e9f1ff}#caseNote{font-size:.875rem}#funds,#err,#notice{padding:16px 19px;background:#eff7ff;color:#224870;font-size:.94rem}#funds strong{font-size:1.04rem}#funds p{margin:6px 0}#funds small{font-size:.9rem}#funds.problem,#err,#notice{background:#fff4df;border-color:#f6d19b;color:#864516}#err,#notice{margin-top:10px;border-radius:10px}.priceRow{margin-top:16px;flex-wrap:wrap}.priceRow b{color:var(--blue);font-size:1.1rem}.priceRow .input{width:150px}#range{width:100%;accent-color:var(--blue);margin:19px 0 0}#quick{flex-wrap:wrap}#quick button{flex:1 1 auto;font-size:.875rem;padding:7px 8px}#verdict{font-size:1.09rem;padding:18px 0 11px}.line{display:flex;align-items:center;font-size:.91rem;gap:10px;margin-bottom:8px}.line label{width:80px}.line b{min-width:109px;text-align:right}.track{height:10px;border-radius:7px;flex:1;background:#eef3fa}.track i{background:#2466d8;border-radius:7px;display:block;height:100%}.rent i{background:#139787}#why{margin-top:15px}#why strong{color:#344762}.stack details.card{padding:15px 23px}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.91rem;text-align:right;margin:12px 0}td,th{border-bottom:1px solid var(--line);padding:10px 6px}td:first-child,th:first-child{text-align:left}tr.strong,th{background:#eff5ff;color:#194990}li{margin-bottom:12px}ul{padding-left:22px}.badge{color:var(--blue);font-size:.875rem}#contact{background:#eaf1ff;border:0}#contact p{margin-top:7px;color:#354c71}#contact a{display:inline-block;text-decoration:none;padding:10px 13px;font-weight:650;background:#fff;border-radius:10px;margin:14px 7px 0 0}footer{text-align:center;padding:29px 0;color:var(--muted);font-size:.88rem}#result{scroll-margin-top:14px}
+@media(max-width:1000px){.wrap{width:96%}.grid{grid-template-columns:minmax(315px,.8fr) minmax(0,1.2fr);gap:14px}.card,.hero,#contact{padding:20px 17px}.art{width:34%;top:17%}.heroText{width:70%}.case{font-size:.94rem;padding:11px 3px}.case strong{font-size:.94rem}.case i{margin-right:3px;padding:3px 5px}#metrics b{font-size:.96rem}}
+@media(max-width:795px){.wrap{width:min(93%,600px)}.grid{display:block}.stack{gap:13px}#result{margin-top:14px}header .wrap{height:57px}.brand{font-size:1.16rem;gap:5px}.brand svg{width:27px}.brand span,#print{display:none}.tools button{border:none;font-size:.875rem;padding:6px}.tools svg{width:16px}.tools{gap:1px}.intro{padding:22px 1px 16px}.intro p{font-size:.94rem;margin-top:5px}.card,.hero,#contact{border-radius:17px;padding:19px 16px}h2{font-size:1.14rem}.question,.period{margin-top:16px}.combo{margin-top:5px;gap:8px}.input{padding:0 10px;gap:5px;min-height:43px}.combo input{padding:8px 0}.rateSummary{margin-top:13px}.go{min-height:49px;margin-top:11px}.heroText{width:100%}.heroText #msg{max-width:100%;margin-top:9px;font-size:.94rem}.art{width:30%;top:26px}.hero h2{font-size:.91rem;max-width:72%}.hero #be{font-size:2.3rem}#metrics{margin-top:15px;gap:6px;grid-template-columns:1.3fr 1fr .8fr}#metrics b{font-size:.89rem}#metrics span,.case.head{font-size:.82rem}.case{font-size:.91rem;grid-template-columns:.66fr 1.17fr 1.28fr;padding:12px 0;gap:3px}.case strong{font-size:.91rem}.case.head{padding:8px 3px}.case i{padding:3px 4px;font-size:.82rem}.line{gap:3px}.line label{width:70px}.priceRow .input{width:126px}.priceRow b{font-size:1rem}.stack details.card{padding:12px 16px}td,th{padding:8px 3px}.help{font-size:.875rem}#quick{gap:5px}.question legend{font-size:.975rem}}
+@media(max-width:370px){.art{width:23%;top:30px}.hero #be{font-size:2rem}.tools svg{display:none}.case i{display:block;width:fit-content;margin:0 0 3px auto}.input{padding:0 6px}.case.head{font-size:.8rem}.card{padding:16px 12px}#other{grid-template-columns:1fr}.case.head{grid-template-columns:.7fr 1fr 1fr}.priceRow{align-items:stretch;flex-direction:column}.priceRow .input{width:100%}}
+@media print{body{background:white}.grid{display:block}.stack{display:block}.card,.hero{margin-bottom:12px;break-inside:avoid}.tools,button:not([aria-pressed=true]),#range,.art,#contact{display:none}.hero,.hero *{background:white!important;color:#102640!important}.card,.hero{box-shadow:none;border:1px solid var(--line)}#metrics{border-color:#bdc3d0}}#loanInfo{background:#e4efff;color:#203f70;border-radius:16px;padding:18px 20px}#loanInfo small{font-size:.89rem}#loanInfo p{margin:7px 0} .case .even{color:#4a5f7c}.case .even i{background:#f0f3f7}#funds.problem{order:-1}#renewField .field{font-weight:700}</style></head>
+<body><header><div class="wrap row"><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#1657dc" d="M2 14 18 2l16 12v19H2z"/><path fill="none" d="m7 24 7-6 5 4 9-9m-6 0h6v6" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>윤동산<span>내 집 마련 계산기</span></div>
+<div class="tools"><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></svg>초기화</button><button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>결과 저장</button><button id="print">인쇄</button></div></div></header>
+<main class="wrap">
+<div class="intro"><h1>지금 살까, 전세로 더 살까?</h1><p>네 가지만 입력하면 집값이 얼마나 올라야 매매가 유리한지 알 수 있어요.</p></div>
+<div class="grid">
+<aside class="card">
+<div class="row"><h2>내 조건 입력</h2><button class="example" id="full">영상 예시 불러오기</button></div>
+<div id="cashFields"></div>
+<div class="period"><h3>전세로 몇 년 더 살 계획인가요?</h3><div id="years" role="group" aria-label="비교 기간"></div></div>
+<div id="renewBlock"><div id="renewField"></div><p class="help" id="renewHelp"></p></div>
+<div class="rateSummary" id="rateSummary"></div>
+<details id="settings"><summary><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>금리·대출·세금 설정</summary>
+<label class="field">전세 기간이 끝나면<select id="mode"><option value="buy">같은 집을 살 거예요</option><option value="keep">전세로 계속 살 거예요</option></select></label>
+<div id="rates" class="pair"></div><div id="rates2"></div>
+<label class="field">주택담보대출 상환 방법<select id="repay"><option value="interest">이자만 납부</option><option value="annuity">원리금균등 (매달 같은 금액)</option><option value="equal">원금균등 (매달 같은 원금)</option></select></label><div id="termBox"></div>
+<div id="renewOptions"><label class="field">보증금이 오르면<select id="plan"><option value="cash">여유자금부터 쓰고 부족분만 대출</option><option value="loan">증액분을 전부 대출</option></select></label></div>
+<label class="field">전세대출 총한도 (선택)<span class="input"><input id="limit" placeholder="모르면 비워두세요" inputmode="numeric"><span>만 원</span></span></label>
+<p class="help">기존 대출을 포함해 전세에 빌릴 수 있는 금액입니다. 대출이 불가능하면 0을 입력하세요. 입주와 갱신에 같은 한도를 적용합니다.</p>
+<div id="taxFields"><label class="field"><span class="label">취득세 및 중개보수</span><select id="fee"><option value="auto">일반 1주택 예시 · 서울 중개보수</option><option value="manual">비용률 직접 입력</option><option value="none">취득세와 중개보수 제외</option></select></label><div id="manual" class="pair"></div><div id="autoFields"></div><p class="help" id="feeNote"></p>
+<label class="check"><input type="checkbox" id="existing">이미 거주 중이라 최초 전세 중개보수 제외</label><div id="other"></div><p class="help">보유비는 재산세와 소유자 수리비 등을 합쳐서 입력하세요. 두 경우에 똑같이 드는 비용은 제외하세요.</p></div><button id="demo" class="example">4억 원 예시로 이자만 비교</button>
+</details>
+<div id="err" role="alert"></div>
+<button id="toResult" class="go"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m3 0h.2m3 0h1M8 17h1m3 0h.2m3 0h1"/></svg>비교 결과 보기</button>
+<div id="loans"></div>
+</aside>
+<div class="stack" id="result" tabindex="-1">
+<div id="funds" role="status" hidden></div>
+<div class="stack" id="valid">
+<section class="hero" aria-live="polite">
+<svg class="art" aria-hidden="true" viewBox="0 0 280 160">
+<defs><linearGradient id="side" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#89b7ff"/><stop offset="1" stop-color="#3274e6"/></linearGradient><pattern id="w" width="14" height="16" patternUnits="userSpaceOnUse"><rect width="6" height="9" rx="1" fill="#173e9e"/></pattern><linearGradient id="face"><stop stop-color="#daebff"/><stop offset="1" stop-color="#a3c4ff"/></linearGradient></defs>
+<circle cx="176" cy="106" r="95" fill="#b2e2ff" opacity=".08"/>
+<path d="M26 145V90h23v-9h25v65m112-2V60h42v90m0 0V88h31v-5h15v68" fill="#497ddd" opacity=".44"/>
+<g transform="translate(130 41)"><path d="M0 12 52 0l35 14v87l-50 9-37-9z" fill="url(#face)"/><path d="M52 0 87 14v87l-35-9z" fill="url(#side)"/><path d="M9 17h40v80H9z" fill="url(#w)" transform="skewY(-10)"/><path d="M57 0h24v84H57z" fill="url(#w)" transform="skewY(18)" opacity=".6"/></g>
+<path d="M63 150V91l37-25 39 24v60" fill="#dfedff"/><path d="M100 66h44l40 23v61h-45V90z" fill="#6198fa"/><path d="M54 95l46-34h46l46 34h-53l-39-25-38 28z" fill="#32dfcd"/>
+<path fill="#123b89" d="M75 106h16v18H75zm28 0h21v44h-21z"/><path fill="#2c5dbd" d="M149 105h12v19h-12zm18 0h10v19h-10z"/>
+<path d="M23 79 68 39l38 8 57-31" stroke="#60f7d4" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#54f1d5"><circle cx="68" cy="39" r="4"/><circle cx="106" cy="47" r="4"/><circle cx="163" cy="16" r="6"/></g>
+<path d="M31 150q1-18 12-18 2-29 15-26t10 23q20-1 18 21m97 0c-3-16 14-23 20-21q0-21 14-21t14 26q19-2 18 16" fill="#35bcbf"/><path d="M12 150h253" stroke="#9acaff" stroke-width="1.6"/></svg>
+<div class="heroText"><h2 id="timing"></h2><div id="be"></div><p id="msg"></p></div><div id="metrics"></div></section>
+<section class="card cases"><h2>집값이 이렇게 변한다면?</h2><p id="caseSub" class="help"></p><div id="matrix" role="table" aria-label="연평균 상승률별 순자산 비교"></div><p class="help" id="caseNote"></p></section>
+<section class="card scenario"><h2 id="testTitle"></h2><div class="row priceRow"><b id="futureText"></b><label class="input"><input id="future" aria-label="예상 매매가 만 원" inputmode="numeric"><span>만 원</span></label></div>
+<input type="range" id="range" aria-label="예상 매매가 조정"><div class="row help" id="ends"></div><div id="quick"></div>
+<div id="verdict" aria-live="polite"></div><div id="bars"></div><p class="help" id="why"></p><div id="notice"></div></section>
+<div id="contact"></div><div id="loanInfo" hidden></div><section class="card"><h2>전세보증금이 오르면 어떡하죠?</h2><p class="help" id="renewMessage"></p><button id="changeRenew" class="example" style="margin-top:12px"></button></section><section class="card" id="renewView"><div class="row"><h2>전세금이 바뀐다면?</h2><span id="freq" class="badge"></span></div><p class="help" id="impact"></p><div class="tablebox" id="rtable"></div></section>
+<details class="card" id="breakdown"><summary>계산한 금액 자세히 보기</summary><div class="tablebox" id="detail"></div><div id="math" class="help"></div><div id="renewLog"></div></details>
+<details class="card" id="termResults"><summary>1년·2년·4년 뒤 비교하기</summary><div id="times" class="tablebox"></div><p class="help">집값 변동률은 오늘부터 각 시점까지의 누적 변화입니다. 연평균은 복리로 환산했습니다.</p></details>
+</div>
+<button id="changeInputs" class="example">내 조건 다시 입력하기</button><details class="card" id="guide"><summary>계산 기준과 주의할 점</summary>
+<ul><li>매매는 집값과 취득비용, 전세는 보증금과 첫 중개보수에 보유 현금을 먼저 씁니다. 부족분은 각각 대출로 가정합니다. 대출 가능 금액과 세제 혜택은 실제로 확인하세요.</li>
+<li>매달 두 가구에 같은 금액을 배정합니다. 그달 원리금과 보유비, 보증료를 합쳐 더 많이 내는 쪽에 맞추고 나머지 돈은 매월 말 저축합니다. 그 외 소득과 지출은 같다고 봅니다. 남는 돈은 세후 연수익률을 월복리로 환산해 운용합니다.</li>
+<li>매매 순자산은 예상 집값에 저축액을 더하고 남은 대출을 뺀 금액입니다. 전세 순자산은 보증금과 저축액에서 전세대출을 뺍니다. 만기에 매수한다면 그때의 취득비용과 추가 이사비도 차감합니다. 매수 대금은 같은 가치의 주택으로 바뀌므로 다시 빼지 않습니다.</li>
+<li>전세보증금은 전액 돌려받는다고 가정합니다. 2년마다 입력한 비율로 복리 변동하며 종료일의 재계약은 제외합니다. 갱신 시 별도 중개보수는 없습니다. 갱신율은 시나리오 입력값이며 법정 인상 한도를 뜻하지 않습니다.</li>
+<li>자동 비용은 무주택자의 전용 85㎡ 이하 일반 주택 1채 유상 취득 예시입니다. 취득세율은 6억 이하 1%, 6억 초과~9억 이하 구간은 (억 단위 가격 × 2/3 − 3)%, 9억 초과 3%로 계산하며 지방교육세를 취득세의 10%로 더합니다. 감면은 직접 입력한 금액을 차감합니다. 중개보수는 서울 주택 상한 기준이며 부가세는 별도입니다.</li>
+<li>이자율과 연간 비용은 고정합니다. 매도하지 않는 조건으로 양도세 등 매도비용은 제외합니다. 보증금 미반환, 대출 실행 제한, 조기상환 수수료, 물가와 세법 변경은 반영하지 않습니다. 만기 매수에 필요한 현금 및 대출 조달 가능성은 별도 확인이 필요합니다.</li>
+<li>금액은 만 원 단위로 반올림합니다. 손익분기점은 만 원 단위로 지금 매수의 순자산이 처음으로 같거나 더 커지는 가격입니다. 세율·요율 구간 경계에서는 순자산이 정확히 같지 않을 수 있습니다.</li></ul>
+<p>요율 참고　<a href="https://etax.seoul.go.kr/AcqutaxCalcAction.view" target="_blank" rel="noopener noreferrer">서울시 ETAX</a> · <a href="https://land.seoul.go.kr/land/broker/brokerageCommission.do" target="_blank" rel="noopener noreferrer">서울시 중개보수표</a></p></details>
+</div></div><footer>윤동산　·　입력한 금액은 이 기기에서만 계산하며 신청 페이지로 전송하지 않습니다. 초기값은 비교용 예시이며 실제 시세나 금융상품 조건을 나타내지 않습니다.</footer></main><script>const basic={p:70000,j:40000,cash:45000,yrs:2,rm:5,rj:4,save:3,renew:0,hold:100,ins:0,moving:0,extra:0,repay:'annuity',term:30,mode:'buy',fee:'auto',buyRate:2.2,rentRate:0.3,plan:'cash',discount:0,existing:false};
+const simple={...basic,repay:'interest',p:40000,j:30000,cash:30000,rm:5,rj:4,save:0,hold:0,fee:'none',plan:'loan'};
+function agency(p,rent){
+ if(rent)return p<5000?Math.min(p*.005,20):p<10000?Math.min(p*.004,30):p*(p<60000?.003:p<120000?.004:p<150000?.005:.006);
+ return p<5000?Math.min(p*.006,25):p<20000?Math.min(p*.005,80):p*(p<90000?.004:p<120000?.005:p<150000?.006:.007)
+}
+function fees(o,p,rent=false){
+ if(o.fee==='none')return 0;
+ if(o.fee==='manual')return p*(rent?o.rentRate:o.buyRate)/100;
+ if(rent)return agency(p,true);
+ const tax=p*(p<=60000?.01:p>90000?.03:Math.floor((p-45000+75)/150)/10000)*1.1;
+ return Math.max(0,tax-o.discount)+agency(p,false);
+}
+function calc(o){
+ let buyFee=fees(o,o.p)+o.extra, rentFee=o.existing?0:fees(o,o.j,true);
+ const loan=Math.max(0,o.p+buyFee-o.cash),jl=Math.max(0,o.j+rentFee-o.cash);
+ let home=loan, rent=jl, dep=o.j, ac=Math.max(0,o.cash-o.p-buyFee),bc=Math.max(0,o.cash-o.j-rentFee);
+ let ai=0,bi=0,ar=0,br=0,shared=0,peak=0, maxRent=rent, renews=[], history=[];
+ const m=o.rm/1200, r=o.rj/1200,n=o.term*12,d=Math.pow(1+o.save/100,1/12)-1;
+ const ann=m===0?loan/n:loan*m/(1-(1+m)**(-n));
+ for(let k=1;k<=o.yrs*12;k++){
+  if(k>1 && (k-1)%24===0){
+   let delta=dep*o.renew/100;dep+=delta;
+   let used=delta>0?(o.plan==='cash'?Math.min(bc,delta):0):delta+Math.min(rent,-delta);
+   bc-=used;rent=Math.max(0,rent+delta-used);
+   maxRent=Math.max(maxRent,rent);
+   renews.push({year:(k-1)/12,dep,delta,rent,used,available:bc+used,addition:Math.max(0,delta-used)});
+  }
+  const ia=home*m,ib=rent*r;
+  const pp=o.repay==='interest'?0:k>=n?home:Math.min(home,o.repay==='equal'?loan/n:Math.max(0,ann-ia));
+  const a=ia+pp+o.hold/12,b=ib+o.ins/12;
+  const budget=Math.max(a,b);
+  if(k===1)var first=[a,b];
+  shared+=budget;peak=Math.max(peak,budget);
+  ai+=ia;bi+=ib;ar+=ac*d;br+=bc*d;
+  ac=ac*(1+d)+budget-a;bc=bc*(1+d)+budget-b;
+  home=Math.max(0,home-pp);
+  if(k%12===0)history.push([k/12,home,dep,rent,ac,bc])
+ }
+ const later=p=>o.mode==='buy'?fees(o,p)+o.extra+o.moving:0;
+ const av=p=>p-home+ac, bv=p=>dep-rent+bc-later(p);
+ const diff=p=>av(p)-bv(p);
+ let lo=0,hi=o.p*2;
+ while(diff(hi)<0)hi*=2;
+ const floor=diff(0)>=0;
+ for(let i=0;i<65;i++){let mid=(lo+hi)/2;if(diff(mid)>=0)hi=mid;else lo=mid}
+ const be=floor?0:(diff(Math.floor(hi))>=-1e-8?Math.floor(hi):Math.ceil(hi));
+ return {be,floor,rate:(Math.pow(be/o.p,1/o.yrs)-1)*100,loan,jl,buyFee,rentFee,home,rent,dep,ac,bc,ai,bi,ar,br,shared,peak,maxRent,renews,history,first,later,av,bv,diff};
+}
+const $=id=>document.getElementById(id);
+const fmt=v=>Math.round(v).toLocaleString('ko-KR'), won=v=>{const k=Math.round(Math.abs(v)),b=Math.floor(k/10000),m=k%10000;return (v<0&&k?'−':'')+(b?fmt(b)+'억':'')+(m?(b?' ':'')+fmt(m)+'만':'')+(k?'원':'0원')};
+const pct=n=>(n>0.0049?'+':'')+n.toFixed(2)+'%',read=id=>Number($(id).value.replaceAll(',',''));
+const fields={}, terms=[1,2,4,6,10], names={};
+function field(box,id,label,unit='만 원',min=0,max=1e7,mirror=false){
+ $(box).insertAdjacentHTML('beforeend','<label class="field"><span class="label">'+label+(mirror?'<em id="echo'+id+'"></em>':'')+'</span><span class="input"><input id="'+id+'" aria-label="'+label+'" inputmode="'+(min<0?'text':'decimal')+'"><span>'+unit+'</span></span></label>');
+ fields[id]=[min,max,unit];names[id]=label;
+}
+
+field('rates','rm','주택담보대출 금리','연 %',0,30);field('rates','rj','전세대출 금리','연 %',0,30);
+field('rates2','save','저축 이율 (세금 제외 후)','연 %',0,30);field('renewField','renew','갱신할 때 보증금이 얼마나 바뀔까요?','%',-50,50);
+field('termBox','term','상환 기간','년',1,60);field('manual','buyRate','매수 총비용률','%',0,30);field('manual','rentRate','전세 중개보수율','%',0,10);field('autoFields','discount','매수 시 세금 감면액');
+field('other','hold','연 보유세·수리비');field('other','ins','연간 전세 보증보험료');field('other','extra','매수 시 기타 등기·법무 비용');field('other','moving','전세 후 매수 시 추가 이사비');
+const choice=['mode','plan','fee','repay'];let years=2, snapshot, printState;
+$('years').innerHTML=terms.map(y=>'<button data-years="'+y+'">'+y+'년</button>').join('');
+function table(titles,rows){return '<table><thead><tr>'+titles.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr class="'+(a.bold?'strong':'')+'">'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const bold=a=>Object.assign(a,{bold:true});
+function setMoney(id,v){$(id).value=Number(v).toLocaleString('en-US',{maximumFractionDigits:3})}
+
+const cashNames=['p','j','cash'];
+const labels=['사고 싶은 집은 얼마인가요?','같은 집의 전세보증금은 얼마인가요?','집에 쓸 수 있는 내 돈은 얼마인가요?'];
+cashNames.forEach((k,i)=>{
+ let name=['매매가','전세보증금','보유 현금'][i];
+ names[k]=name;fields[k]=[i===2?0:1,1e7,'만 원'];
+ const piece=(id,unit)=>'<label class="input"><input aria-label="'+name+' '+unit+'" inputmode="numeric" placeholder="0" data-money="'+k+'" id="'+id+'" autocomplete="off"><span>'+unit+'</span></label>';
+ $('cashFields').insertAdjacentHTML('beforeend','<fieldset class="question"><legend>'+labels[i]+'</legend><div class="combo">'+piece(k+'E','억')+piece(k+'M','만 원')+'</div><input type="hidden" id="'+k+'"></fieldset>')
+});
+function setSplit(k,val){$(k+'E').value=Math.floor(val/10000);$(k+'M').value=(val%10000).toLocaleString('en-US');$(k).value=val}
+function splitRead(k){
+ let parts=[k+'E',k+'M'].map(id=>$(id).value.trim());
+ if(parts.every(p=>p==='')||parts.some(p=>p!==''&&(!validNumber(p)||!Number.isInteger(Number(p.replaceAll(',','')))||p.includes('-')||p.includes('.'))))return null;
+ let v=read(k+'E')*10000+read(k+'M');return v<=1e7&&v>=(k==='cash'?0:1)?v:null
+}
+function preset(o,plus){
+ years=o.yrs;for(const id of cashNames)setSplit(id,o[id]);$('limit').value='';
+ for(const id in fields)if(!cashNames.includes(id))setMoney(id,o[id]);
+ for(const id of choice)$(id).value=o[id];
+ $('existing').checked=o.existing;
+ setMoney('future',o.p+plus);$('settings').open=false;update()
+}
+function funding(t,limit){
+ const active=Number.isFinite(limit);
+ const first=t.jl>limit+1e-7?{year:0,rent:t.jl}:t.renews.find(x=>x.rent>limit+1e-7);
+ const short=first?first.rent-limit:0;
+ const show=t.renews.length>0||active||t.jl>0;
+ const exact=v=>v>0&&v<.5?'1만 원 미만':won(v);
+ let html='<strong>'+(first?(first.year?first.year+'년 뒤 갱신 시':'처음 전세 계약 시')+' 자금이 '+exact(short)+' 부족합니다.':(t.renews.length?'전세 갱신 자금':'전세대출 확인'))+'</strong>';
+ html+='<p>처음 필요한 전세대출 '+won(t.jl)+' · '+(active?'입력한 총한도 '+won(limit):'총한도 미확인')+'</p>';
+ for(const x of t.renews){
+   if(first&&x.year>first.year)break;
+   html+='<p>'+x.year+'년 뒤 · 보증금 '+won(x.dep)+(x.delta>0?' (증액 '+won(x.delta)+')<br>저축액에서 '+won(x.used)+' 사용 · 추가 대출 '+won(x.addition):x.delta<0?' (감액 '+won(-x.delta)+')':' (동일)')+' · 대출 잔액 '+won(x.rent)+'</p>';
+ }
+ if(first)html+='<small>선택한 방식으로는 전세 자금을 마련하기 어려워 순자산 비교를 보류합니다. '+(first.year&&first.available>0&&first.used===0?'여유자금 먼저 사용으로 바꿔 보세요. ':'')+'보증금 조정이나 다른 집으로 이동할 때의 비용은 별도로 확인하세요.</small>';
+ else html+='<small>'+(active?'입력한 한도 이내입니다. 실제 대출 승인은 별도 확인하세요.':'필요한 대출을 모두 받을 수 있다고 가정합니다.')+' 만기에 이사하거나 매수할 때 필요한 자금은 별도입니다.</small>';
+ return {show,first,short,html};
+}
+function validNumber(s){return /^-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{0,3})?|\.\d{1,3})$/.test(s)}
+
+function update(){
+const splitErrors=[];
+ for(let k of cashNames){
+  let v=splitRead(k);$(k).value=v===null?'':v;
+  for(let x of ['E','M'])$(k+x).setAttribute('aria-invalid',String(v===null));
+  if(v===null)splitErrors.push(names[k]+' 금액을 확인해 주세요. 예를 들어 4억 5천만 원이면 4와 5000을 입력하세요.')
+ }
+ $('renewBlock').hidden=$('renewOptions').hidden=years<=2;
+ $('rj').closest('label').hidden=years<=2&&read('cash')>=read('j')+($('existing').checked?0:fees({fee:$('fee').value,rentRate:read('rentRate')},read('j'),true));
+ $('rm').closest('label').hidden=read('cash')>=read('p')+read('extra')+fees({fee:$('fee').value,buyRate:read('buyRate'),discount:read('discount')},read('p'));
+ const o={yrs:years,existing:$('existing').checked};
+ for(const k of choice)o[k]=$(k).value;
+ $('termBox').hidden=o.repay==='interest';$('autoFields').hidden=o.fee!=='auto';$('manual').hidden=o.fee!=='manual';
+ $('moving').closest('label').hidden=o.mode!=='buy';
+ $('feeNote').textContent=o.fee==='auto'?'전용 85㎡ 이하 일반 1주택 예시입니다. 다른 조건이면 비용률을 직접 입력하세요.':o.fee==='manual'?'매수 총비용률에 취득 관련 세금과 매매 중개보수를 합산해 주세요.':'취득세와 중개보수는 0원입니다. 아래 직접 입력한 비용은 적용됩니다.';
+ $('renewHelp').textContent='2년마다 같은 비율을 적용해요. 그대로면 0, 5% 하락하면 -5를 입력하세요.';
+ let invalid=[...splitErrors];const cap=$('limit').value;const limit=cap===''?Infinity:read('limit');if(cap!==''&&(!validNumber(cap)||limit<0||limit>1e7))invalid.push('전세대출 총한도는 0 이상 1천억 원 이하로 입력하세요.'); $('funds').hidden=true;$('loanInfo').hidden=true;
+ for(const k of [...Object.keys(fields),'future']){
+  const [lo,hi]=fields[k]||[0,1e9];let v=read(k);
+  const hidden=!cashNames.includes(k)&&$(k).closest('[hidden]') && k!=='future';
+  let bad=!hidden&&(!validNumber($(k).value)||v<lo||v>hi||!Number.isFinite(v)||(k==='term'&&!Number.isInteger(v)));
+  if(bad&&!cashNames.includes(k))invalid.push((names[k]||'예상 매매가')+'에 '+fmt(lo)+'~'+fmt(hi)+(k==='term'?' 사이의 정수':' 사이의 숫자')+'를 입력하세요. 소수점 세 자리까지 허용됩니다.');
+  if(!cashNames.includes(k))$(k).parentElement.classList.toggle('bad',bad);$(k).setAttribute('aria-invalid',String(bad));o[k]=hidden?basic[k]:v;
+  if($('echo'+k))$('echo'+k).textContent=bad?'':won(v)
+ }
+ for(const b of $('years').children)b.setAttribute('aria-pressed',String(+b.dataset.years===years));
+ $('err').textContent=invalid.join(' ');$('valid').hidden=invalid.some(s=>!s.startsWith('예상 매매가'));$('export').disabled=!!invalid.length;
+ $('limit').setAttribute('aria-invalid',String(invalid.some(s=>s.startsWith('전세대출 총한도')))); if($('valid').hidden){$('rateSummary').textContent='금액과 세부 조건을 확인해 주세요.';$('loans').textContent='입력한 금액을 확인해 주세요.';return}
+ let t=calc(o),p=o.p,f=invalid.length?p:o.future,a=t.av(f),b=t.bv(f),gap=a-b;
+ const end=o.mode==='buy'?'전세 후 매수':'전세 유지',pair=(k,v)=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>';
+ $('loans').innerHTML=pair('매매 시 필요 대출',won(t.loan))+pair('전세 시 필요 대출',won(t.jl))+pair('전세가율',(100*o.j/p).toFixed(1)+'%');
+$('rateSummary').textContent=(o.mode==='buy'?years+'년 뒤 같은 집 매수':'전세 유지')+' · '+(t.loan?'주택담보대출 '+o.rm+'% · ':'')+(t.maxRent?'전세대출 '+o.rj+'% · ':'')+'세후 저축 '+o.save+'%'+(t.loan?' · '+$('repay').selectedOptions[0].text:'')+(o.fee==='none'?' · 세금·중개보수 제외':'')+' (가정)';
+
+ const check=funding(t,limit); $('funds').hidden=!check.first;$('loanInfo').hidden=!!check.first||!check.show;$('loanInfo').innerHTML=check.html;$('funds').classList.toggle('problem',!!check.first);$('funds').innerHTML=check.html;if(check.first){$('valid').hidden=true;$('export').disabled=true;return}
+
+const shownRate=Math.abs(t.rate).toFixed(2);
+$('timing').textContent=t.floor?'예상 가격 전체에서':t.rate>0?years+'년 기준, 지금 매수가 유리해지는 상승률':'집값이 오르지 않아도';
+$('be').textContent=t.floor?'지금 매수':t.rate>0?'연 '+shownRate+'%':'지금 매수';
+$('msg').textContent=t.floor?'입력한 비용 기준으로 지금 사는 쪽이 유리해요.':years+'년 뒤 집값이 '+won(t.be)+' 이상이면 지금 사는 쪽이 유리해요.';
+$('metrics').innerHTML=[[years+'년 뒤 기준 가격',won(t.be)],['지금과 차이',(t.be>p?'+':'')+won(t.be-p)],['누적 변동률',pct((t.be/p-1)*100)]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+$('caseSub').textContent='지금 매수와 '+(o.mode==='buy'?years+'년 전세 후 매수':years+'년 전세 유지')+'의 순자산 차이예요.';
+const scenarios=[0,1,2,3,5].map(x=>{let price=Math.round(p*Math.pow(1+x/100,years)*1e6)/1e6;return [x,price,+t.diff(price).toFixed(6)]});
+$('matrix').innerHTML='<div class="case head" role="row"><span role="columnheader">연 상승률</span><span role="columnheader">'+years+'년 뒤 집값</span><span role="columnheader">더 유리한 쪽</span></div>'+scenarios.map(([x,y,z])=>'<div role="row" class="case"><b role="cell">'+x+'%</b><span role="cell">'+won(y)+'</span><strong role="cell" class="'+(Math.abs(z)<10?'even':z>0?'blue':'teal')+'">'+(Math.abs(z)<.5?'비슷해요':'<i>'+(Math.abs(z)<10?'비슷':z>0?'매매':'전세')+'</i>'+won(Math.abs(z)))+'</strong></div>').join('');
+$('caseNote').textContent='매년 같은 비율이 적용된 예시입니다. 차이가 10만 원 미만이면 비슷하다고 표시해요.';
+$('contact').innerHTML='<h2>'+(t.rate>0&&!t.floor?'이 집, 연 '+shownRate+'% 오를 만한 근거가 있을까요?':'내 예산으로 어떤 집을 고를까요?')+'</h2><p>예산과 출퇴근 조건에 맞는 집을 찾거나, 관심 있는 아파트를 윤동산과 함께 살펴보세요.</p><a href="https://www.latpeed.com/products/IzSb8" target="_blank" rel="noopener noreferrer">아파트 3곳 맞춤 리포트</a><a href="https://www.latpeed.com/products/jx6cn" target="_blank" rel="noopener noreferrer">1:1 내 집 마련 코칭</a><p class="help">유료 서비스 안내 페이지가 새 창에서 열립니다.</p>';
+$('changeRenew').textContent=years<=2?'4년 거주 시 갱신자금 계산하기':'보증금 인상률 바꿔보기';
+$('renewMessage').textContent=years<=2?'이번 비교는 갱신 전에 끝나요. 4년 이상 전세로 살 계획이라면 보증금이 오를 때 얼마나 더 필요한지 확인하세요.':'2년마다 갱신한다고 가정했어요. 추가 대출을 받을 수 없다면 금리·대출·세금 설정에서 전세대출 총한도를 입력하세요.';
+ $('testTitle').textContent=years+'년 뒤 예상 집값을 바꿔보세요';
+ $('futureText').textContent=invalid.length?'금액을 확인하세요':won(f);
+ const low=Math.min(Math.round(p*.65),Math.floor(t.be*.95)), high=Math.ceil(Math.max(p*1.5,t.be*1.1));
+ let sl=$('range');sl.min=low;sl.max=high;sl.step=1;sl.value=Math.round(f);sl.setAttribute('aria-valuetext',won(+sl.value));
+ $('ends').innerHTML='<span>'+won(low)+'</span><span>'+won(high)+'</span>';
+ $('quick').innerHTML=[[p,'현재 가격'],[p*.9,'총 −10%'],[p*1.05,'총 +5%'],[p*1.1,'총 +10%'],[t.be,'손익분기점']].map(([v,k])=>'<button class="'+(Math.abs(f-v)<.51?'active':'')+'" data-price="'+Math.round(v)+'">'+k+'</button>').join('');
+ function line(label,val,cl){return '<div class="line '+cl+'"><label>'+label+'</label><div class="track"><i style="width:'+Math.max(0,val/Math.max(1,a,b)*100)+'%"></i></div><b>'+won(val)+'</b></div>'}
+ $('verdict').innerHTML=invalid.length?'예상 가격을 다시 입력하세요.':Math.abs(gap)<.5?'두 선택의 순자산 차이가 5천 원 미만입니다.':'<b class="'+(gap>0?'blue':'teal')+'">'+(gap>0?'지금 매수':end)+'</b> 쪽의 순자산이 <b>'+won(Math.abs(gap))+'</b> 더 많습니다.';
+ for (const id of ['bars','why','breakdown'])$(id).hidden=!!invalid.length;
+ $('bars').innerHTML=invalid.length?'':line('지금 매수',a,'buy')+line(end,b,'rent');
+ const ca=t.ai+o.hold*years+t.buyFee-t.ar, cb=t.bi+o.ins*years+t.rentFee+t.later(f)-t.br;
+ $('why').innerHTML=invalid.length?'':'<strong>어떻게 나온 차이일까요?</strong><br>집값은 '+(Math.abs(f-p)<.5?'그대로입니다.':won(Math.abs(f-p))+(f>p?' 올랐습니다.':' 내렸습니다.'))+' 이자·세금·부대비용에서 저축 이자를 뺀 순비용은 '+(ca>=cb?'지금 매수':'전세')+' 쪽이 '+won(Math.abs(ca-cb))+' 더 큽니다.';
+ $('notice').textContent=[o.j>=o.p?'전세보증금이 현재 매매가 이상입니다. 보증금 회수 위험을 확인하세요.':'',t.loan>=p?'필요 대출이 매매가 이상입니다. 실제 매수 가능성을 확인하세요.':'',t.dep>f&&o.j<o.p?'마지막 보증금이 예상 집값보다 높습니다. 보증금 전액 반환을 가정한 결과입니다.':'',f<low||f>high?'예상가가 슬라이더 범위를 벗어나 입력한 금액으로 계산했습니다.':''].filter(Boolean).join(' ');
+ const rs=[...new Set([-5,0,5,o.renew])].sort((x,y)=>x-y);
+ $('renewView').hidden=!t.renews.length; $('freq').textContent=years+'년간 '+t.renews.length+'회 갱신';
+ $('impact').textContent=t.renews.length?'갱신할 때마다 아래 비율로 전세금이 변한다고 가정했습니다.':'2년 이내에는 중간 갱신이 없습니다. 4년 이상을 선택하면 전세금 변동에 따른 차이가 나타납니다.';
+ const rr=rs.map(v=>{let z=calc({...o,renew:v});let row=[(v>0?'+':'')+v+'%',won(z.dep),z.maxRent>limit+1e-7?'한도 초과':won(z.be)];return v===o.renew?bold(row):row});
+ $('rtable').innerHTML=t.renews.length?table(['갱신율','마지막 보증금','손익분기 집값'],rr):'';
+ const lines=[['초기 대출',t.loan,t.jl],['첫 달 주거 지출',...t.first],['누적 대출이자',t.ai,t.bi],['누적 상환 원금',t.loan-t.home,0],['보유비 또는 보증료',o.hold*years,o.ins*years],['취득·중개 등 일시 비용',t.buyFee,t.rentFee+t.later(f)],['세후 저축 이자',t.ar,t.br],['순비용',ca,cb],['종료 직전 집값 또는 보증금',f,t.dep],['남은 대출',t.home,t.rent],['저축 잔액',t.ac,t.bc],['만기 매수 부대비용¹',0,t.later(f)],['최종 순자산',a,b]];
+ $('detail').innerHTML=table(['항목 (만 원)','지금 매수',end],lines.map(([l,x,y])=>{let row=[l,fmt(x),fmt(y)];return ['순비용','최종 순자산'].includes(l)?bold(row):row}));
+ $('math').textContent='두 가구에 똑같이 배정한 월 예산은 최대 '+won(t.peak)+'입니다. 상환한 원금과 보증금은 순비용에서 제외했습니다. ¹ 만기 매수 부대비용은 위 일시 비용에 이미 포함되어 한 번만 차감합니다.';
+ $('renewLog').innerHTML=t.renews.length?'<h3 class="sectionname">전세 갱신 내역</h3>'+table(['시점','보증금','전세대출 잔액'],t.renews.map(x=>[x.year+'년 후',won(x.dep),won(x.rent)])):'';
+ const comp=terms.map(v=>{let z=calc({...o,yrs:v});let row=[v+'년',won(z.be),pct((z.be/p-1)*100),pct(z.rate)];if(z.maxRent>limit+1e-7)row=[v+'년','한도 초과','—','—'];return v===years?bold(row):row});
+ $('times').innerHTML=table(['기간','손익분기 집값','누적','연평균'],comp);
+ snapshot=[['윤동산 전세 vs 매매','단위 만 원, %'],['전세대출 총한도',Number.isFinite(limit)?limit:'미확인'],['최대 필요 전세대출',t.maxRent],['비교 기간',years],['전세 이후',end],['상환', $('repay').selectedOptions[0].text],['증액분',$('plan').selectedOptions[0].text],['비용 기준',$('fee').selectedOptions[0].text],['전세 중개보수 제외',o.existing?'예':'아니오'],...Object.keys(fields).filter(k=>!$(k).closest('[hidden]')).map(k=>[names[k],o[k]]),['종료 매매가',f],['손익분기',+t.be.toFixed(2)],['지금 매수 순자산 우위',+gap.toFixed(2)],['항목','지금 매수',end],...lines.map(([l,x,y])=>[l,+x.toFixed(2),+y.toFixed(2)]),['기간','손익분기 집값','누적','연평균'],...comp,['연평균 변동률(%)','예상 가격(만 원)','지금 매수 우위(만 원)'],...scenarios,['보증금 전액 회수, 금리 고정, 대출 가능 여부 별도 확인']];
+}
+
+document.querySelectorAll('input:not([type]),select,input[type=checkbox]').forEach(x=>{
+ x.addEventListener('input',()=>{if(x.dataset.money==='p'){let v=splitRead('p');if(v!==null&&v>0)setMoney('future',v)}update()});
+ if(x.tagName==='INPUT'&&x.type==='text'){
+  x.addEventListener('focus',()=>{if(validNumber(x.value))x.value=x.value.replaceAll(',','');x.select()});
+  x.addEventListener('blur',()=>{if(!x.dataset.money&&validNumber(x.value)&&Number.isFinite(read(x.id))){setMoney(x.id,read(x.id));update()}})
+ }
+});
+$('years').onclick=e=>{if(e.target.dataset.years){years=+e.target.dataset.years;update()}};
+$('quick').onclick=e=>{if(e.target.dataset.price){setMoney('future',e.target.dataset.price);update()}};
+$('range').oninput=e=>{setMoney('future',+e.target.value);update()};
+$('demo').onclick=()=>preset(simple,1000);
+$('reset').onclick=$('full').onclick=()=>preset(basic,2000);
+for(const id of cashNames)for(const suffix of ['E','M']){
+ let el=$(id+suffix);
+ el.addEventListener('blur',()=>{let n=splitRead(id);if(n!==null)setSplit(id,n);update()})
+}
+$('toResult').onclick=()=>{
+ update();let bad=$('err').textContent;
+ if(bad){
+  let x=document.querySelector('input:not([type=hidden])[aria-invalid="true"]');
+  if(x){if($('settings').contains(x))$('settings').open=true;x.focus();x.scrollIntoView({block:'center'})}
+  else $('err').scrollIntoView({block:'center'});
+  return
+ }
+ $('result').focus({preventScroll:true});$('result').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+};
+$('changeInputs').onclick=()=>$('cashFields').scrollIntoView({block:'center'});
+$('changeRenew').onclick=()=>{if(years<=2){years=4;update()} $('renew').focus();$('renewBlock').scrollIntoView({block:'center'})};
+$('print').onclick=()=>window.print();
+window.onbeforeprint=()=>{printState=[...document.querySelectorAll('details:not([open])')];printState.forEach(x=>x.open=true)};
+window.onafterprint=()=>printState?.forEach(x=>x.open=false);
+$('export').onclick=()=>{let csv=snapshot.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));a.download='윤동산_전세매매_'+years+'년.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+preset(basic,2000);</script></body></html>
